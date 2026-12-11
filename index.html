@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter App - AI HUB</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 300px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        #counter {
+            font-size: 60px;
+            font-weight: bold;
+            color: #4a90e2;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .btn-decrease {
+            background-color: #ff5252;
+            color: white;
+        }
+
+        .btn-decrease:hover {
+            background-color: #ff1744;
+        }
+
+        .btn-increase {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        .btn-increase:hover {
+            background-color: #43a047;
+        }
+
+        .btn-reset {
+            width: 100%;
+            background-color: #ff9800;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background-color: #f57c00;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Counter App</h1>
+        <div id="counter">0</div>
+        <div class="buttons">
+            <button class="btn-decrease" onclick="decreaseCounter()">-</button>
+            <button class="btn-increase" onclick="increaseCounter()">+</button>
+        </div>
+        <button class="btn-reset" onclick="resetCounter()">Reset</button>
+    </div>
+
+    <script>
+        // Counter ki initial value
+        let count = 0;
+
+        // HTML elements ko select karna
+        const counterDisplay = document.getElementById('counter');
+
+        // Increment function (+)
+        function increaseCounter() {
+            count++;
+            updateDisplay();
+        }
+
+        // Decrement function (-)
+        function decreaseCounter() {
+            if (count > 0) { // Agar aap chahte hain ke minus me na jaye
+                count--;
+                updateDisplay();
+            }
+        }
+
+        // Reset function
+        function resetCounter() {
+            count = 0;
+            updateDisplay();
+        }
+
+        // Screen par value update karne ka function
+        function updateDisplay() {
+            counterDisplay.textContent = count;
+        }
+    </script>
+
+</body>
+</html>
